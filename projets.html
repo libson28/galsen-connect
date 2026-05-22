@@ -1,0 +1,731 @@
+﻿
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitizenHub - Projets</title>
+        <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+        <script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#10B981',
+secondary: '#F59E0B'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+            rel="stylesheet">
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+            rel="stylesheet">
+        <style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+.story-ring {
+background: linear-gradient(45deg, #10B981, #F59E0B, #EF4444);
+padding: 3px;
+border-radius: 50%;
+}
+.story-inner {
+background: white;
+border-radius: 50%;
+padding: 2px;
+}
+.dark-mode {
+background-color: #1f2937;
+color: #f9fafb;
+}
+.dark-mode .bg-white {
+background-color: #374151 !important;
+}
+.dark-mode .text-gray-900 {
+color: #f9fafb !important;
+}
+.dark-mode .text-gray-600 {
+color: #d1d5db !important;
+}
+.dark-mode .border-gray-200 {
+border-color: #4b5563 !important;
+}
+
+/* Responsive page layout - header intentionally untouched */
+html,
+body {
+max-width: 100%;
+overflow-x: hidden;
+}
+main {
+width: 100%;
+min-width: 0;
+}
+main img,
+main video {
+max-width: 100%;
+}
+main p,
+main h1,
+main h2,
+main h3,
+main h4,
+main span {
+overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+.flex.pb-20 {
+display: block;
+padding-bottom: 5.75rem;
+}
+main {
+max-width: 100% !important;
+padding: 0.75rem !important;
+}
+main h1 {
+font-size: 1.5rem;
+line-height: 2rem;
+}
+main .grid {
+grid-template-columns: minmax(0, 1fr) !important;
+}
+main .rounded-xl {
+border-radius: 12px;
+}
+main .p-6 {
+padding: 1rem !important;
+}
+main .p-4 {
+padding: 0.875rem !important;
+}
+main .gap-6 {
+gap: 1rem !important;
+}
+main .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+margin-left: 0.75rem !important;
+}
+main .space-x-3 > :not([hidden]) ~ :not([hidden]) {
+margin-left: 0.625rem !important;
+}
+main .flex.space-x-4:not(.overflow-x-auto),
+main .flex.space-x-3:not(.overflow-x-auto),
+main .flex.items-start.space-x-4 {
+flex-wrap: wrap;
+gap: 0.625rem 0.75rem;
+}
+main .flex.space-x-4:not(.overflow-x-auto) > *,
+main .flex.space-x-3:not(.overflow-x-auto) > *,
+main .flex.items-start.space-x-4 > * {
+margin-left: 0 !important;
+}
+main .flex.items-start.space-x-4 > .flex-1,
+main .flex.items-center.space-x-3 > .flex-1 {
+min-width: 0;
+}main .flex.items-center.justify-between,
+main .flex.items-start.justify-between {
+flex-wrap: wrap;
+gap: 0.75rem;
+}
+main .flex.items-center.space-x-4.text-sm,
+main .flex.items-center.space-x-4.mb-4 {
+flex-wrap: wrap;
+gap: 0.5rem 0.75rem;
+}
+main .flex.items-center.space-x-4.text-sm > *,
+main .flex.items-center.space-x-4.mb-4 > * {
+margin-left: 0 !important;
+}
+main button,
+main a {
+max-width: 100%;
+}
+main .whitespace-nowrap {
+white-space: normal !important;
+}
+main article > img.w-full,
+main .h-80 {
+height: 14rem !important;
+}
+main .w-20.h-20 {
+width: 4rem !important;
+height: 4rem !important;
+}
+main .w-16.h-16 {
+width: 3.5rem !important;
+height: 3.5rem !important;
+}
+nav .flex {
+justify-content: space-between;
+gap: 0.125rem;
+padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+nav a {
+flex: 1 1 0;
+min-width: 0;
+padding-left: 0.25rem !important;
+padding-right: 0.25rem !important;
+}
+nav a span {
+max-width: 100%;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+font-size: 0.68rem;
+}
+nav a i {
+font-size: 1.25rem;
+}
+#settingsModal .max-w-md {
+max-width: calc(100vw - 2rem);
+}
+}
+
+@media (max-width: 380px) {
+main {
+padding: 0.5rem !important;
+}
+nav a span {
+font-size: 0.62rem;
+}
+nav a {
+padding-top: 0.375rem !important;
+padding-bottom: 0.375rem !important;
+}
+}
+</style>
+    </head>
+    <body class="bg-gray-50 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+            <div class="flex items-center justify-between px-4 py-3">
+                <div class="flex items-center space-x-4">
+                    <h1
+                        class="text-2xl font-['Pacifico'] text-primary">CitizenHub</h1>
+                </div>
+                <div class="flex-1 max-w-md mx-4">
+                    
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button
+                        class="relative w-8 h-8 flex items-center justify-center">
+                        <i
+                            class="ri-notification-line text-gray-600 text-xl"></i>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button
+                        class="relative w-8 h-8 flex items-center justify-center">
+                        <i
+                            class="ri-message-line text-gray-600 text-xl"></i>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center">
+                        <i class="ri-user-line text-gray-600 text-xl"></i>
+                    </button>
+                    
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <div class="flex pb-20">
+            <!-- Main Feed - Accueil -->
+            <main id="projets-content"
+                class="flex-1 max-w-4xl mx-auto p-4">
+                <div class="mb-6">
+                    <h1
+                        class="text-2xl font-bold text-gray-900 mb-2">Projets</h1>
+                    <p class="text-gray-600">Découvrez, créez et collaborez sur
+                        des projets innovants</p>
+                </div>
+                <!-- Create Project Button -->
+                <div
+                    class="bg-white rounded-xl p-4 mb-6 border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="ri-lightbulb-line text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">Lancer un
+                                    projet</h3>
+                                <p class="text-sm text-gray-600">Partagez votre
+                                    idée et trouvez des collaborateurs</p>
+                            </div>
+                        </div>
+                        <button
+                            class="bg-secondary text-white px-4 py-2 rounded-button !rounded-button whitespace-nowrap hover:bg-secondary/90">
+                            Créer un projet
+                        </button>
+                    </div>
+                </div>
+                <!-- Project Categories -->
+                <div class="mb-6">
+                    <div class="flex space-x-2 overflow-x-auto pb-2">
+                        <button
+                            class="bg-primary text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap">Tous</button>
+                        <button
+                            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-200">Tech</button>
+                        <button
+                            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-200">Social</button>
+                        <button
+                            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-200">Environnement</button>
+                        <button
+                            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-200">Éducation</button>
+                        <button
+                            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-200">Santé</button>
+                    </div>
+                </div>
+                <!-- Projects Grid -->
+                <div class="space-y-6">
+                    <!-- Featured Project -->
+                    <div
+                        class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl border border-primary/20 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="bg-secondary text-white text-xs px-2 py-1 rounded-full font-medium">🔥
+                                    Projet vedette</span>
+                                <span
+                                    class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full">Tech</span>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <img
+                                src="https://readdy.ai/api/search-image?query=modern%20african%20tech%20startup%20mobile%20app%20development%20clean%20interface%20design%20bright%20colors%20innovative%20technology%20senegal&width=120&height=80&seq=project1&orientation=landscape"
+                                alt="EcoWaste"
+                                class="w-30 h-20 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h3
+                                    class="text-xl font-semibold text-gray-900 mb-2">EcoWaste
+                                    - Gestion intelligente des déchets</h3>
+                                <p class="text-gray-600 mb-3">Application mobile
+                                    qui connecte les citoyens aux services de
+                                    collecte de déchets et encourage le
+                                    recyclage grâce à un système de points.</p>
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <div class="flex items-center space-x-2">
+                                        <img
+                                            src="https://readdy.ai/api/search-image?query=african%20tech%20entrepreneur%20professional%20headshot%20clean%20white%20background%20portrait%20photography&width=24&height=24&seq=founder1&orientation=squarish"
+                                            alt="Fondateur"
+                                            class="w-6 h-6 rounded-full object-cover">
+                                        <span
+                                            class="text-sm text-gray-600">Mamadou
+                                            Diop</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-team-line text-gray-400 text-sm"></i>
+                                        <span class="text-sm text-gray-600">5
+                                            collaborateurs</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-eye-line text-gray-400 text-sm"></i>
+                                        <span
+                                            class="text-sm text-gray-600">2,341
+                                            vues</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <button
+                                            class="bg-primary text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-primary/90">
+                                            Rejoindre
+                                        </button>
+                                        <button
+                                            class="border border-gray-200 text-gray-600 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-50">
+                                            En savoir plus
+                                        </button>
+                                    </div>
+                                    <div class="text-right">
+                                        <div
+                                            class="text-sm font-medium text-gray-900">Financement:
+                                            65%</div>
+                                        <div
+                                            class="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                                            <div
+                                                class="bg-primary h-2 rounded-full"
+                                                style="width: 65%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Regular Projects -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded-full">Social</span>
+                                <span class="text-xs text-gray-500">il y a 2
+                                    jours</span>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <img
+                                src="https://readdy.ai/api/search-image?query=african%20women%20education%20literacy%20program%20classroom%20learning%20books%20children%20bright%20clean%20educational%20environment&width=120&height=80&seq=project2&orientation=landscape"
+                                alt="Alphabétisation 2.0"
+                                class="w-30 h-20 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold text-gray-900 mb-2">Alphabétisation
+                                    2.0 - Éducation numérique</h3>
+                                <p class="text-gray-600 mb-3">Plateforme
+                                    d'apprentissage en wolof et français pour
+                                    adultes, avec modules interactifs et suivi
+                                    personnalisé.</p>
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <div class="flex items-center space-x-2">
+                                        <img
+                                            src="https://readdy.ai/api/search-image?query=african%20woman%20educator%20teacher%20professional%20headshot%20clean%20white%20background%20portrait%20photography&width=24&height=24&seq=founder2&orientation=squarish"
+                                            alt="Fondateur"
+                                            class="w-6 h-6 rounded-full object-cover">
+                                        <span
+                                            class="text-sm text-gray-600">Aïssatou
+                                            Fall</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-team-line text-gray-400 text-sm"></i>
+                                        <span class="text-sm text-gray-600">3
+                                            collaborateurs</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-map-pin-line text-gray-400 text-sm"></i>
+                                        <span
+                                            class="text-sm text-gray-600">Kaolack</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <button
+                                        class="bg-red-500 text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-red-500/90">
+                                        Soutenir
+                                    </button>
+                                    <button
+                                        class="border border-gray-200 text-gray-600 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-50">
+                                        Voir le projet
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">Environnement</span>
+                                <span class="text-xs text-gray-500">il y a 5
+                                    jours</span>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <img
+                                src="https://readdy.ai/api/search-image?query=solar%20panels%20renewable%20energy%20africa%20rural%20village%20sustainable%20development%20bright%20sunny%20day%20clean%20technology&width=120&height=80&seq=project3&orientation=landscape"
+                                alt="Solar Village"
+                                class="w-30 h-20 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold text-gray-900 mb-2">Solar
+                                    Village - Énergie solaire rurale</h3>
+                                <p class="text-gray-600 mb-3">Installation de
+                                    panneaux solaires dans les villages isolés
+                                    pour améliorer l'accès à l'électricité et
+                                    développer l'économie locale.</p>
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <div class="flex items-center space-x-2">
+                                        <img
+                                            src="https://readdy.ai/api/search-image?query=african%20renewable%20energy%20engineer%20professional%20headshot%20clean%20white%20background%20portrait%20photography&width=24&height=24&seq=founder3&orientation=squarish"
+                                            alt="Fondateur"
+                                            class="w-6 h-6 rounded-full object-cover">
+                                        <span class="text-sm text-gray-600">Omar
+                                            Sy</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-team-line text-gray-400 text-sm"></i>
+                                        <span class="text-sm text-gray-600">8
+                                            collaborateurs</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i
+                                            class="ri-funds-line text-gray-400 text-sm"></i>
+                                        <span class="text-sm text-gray-600">2.5M
+                                            FCFA collectés</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <button
+                                        class="bg-green-500 text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-green-500/90">
+                                        Financer
+                                    </button>
+                                    <button
+                                        class="border border-gray-200 text-gray-600 px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-gray-50">
+                                        Détails
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Bottom Tab Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
+            <div class="flex items-center justify-around py-3">
+                <a href="index.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-home-line"></i>
+                    </div>
+                    <span class="text-xs">Accueil</span>
+                </a>
+                <a href="opportunites.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-briefcase-line"></i>
+                    </div>
+                    <span class="text-xs">OpportunitÃ©s</span>
+                </a>
+                <a href="communautes.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <span class="text-xs">CommunautÃ©s</span>
+                </a>
+                <a href="projets.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-primary">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-lightbulb-fill"></i>
+                    </div>
+                    <span class="text-xs font-medium">Projets</span>
+                </a>
+                <a href="boutique.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-store-line"></i>
+                    </div>
+                    <span class="text-xs">Boutique</span>
+                </a>
+            </div>
+        </nav>
+        <!-- Settings Modal -->
+        <div id="settingsModal"
+            class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-xl max-w-md w-full p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2
+                            class="text-xl font-semibold text-gray-900">Paramètres</h2>
+                        <button id="closeSettings"
+                            class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium text-gray-900">Mode
+                                    sombre</h3>
+                                <p class="text-sm text-gray-500">Activer le
+                                    thème sombre</p>
+                            </div>
+                            <label
+                                class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="darkModeToggle"
+                                    class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3
+                                    class="font-medium text-gray-900">Notifications</h3>
+                                <p class="text-sm text-gray-500">Recevoir les
+                                    notifications push</p>
+                            </div>
+                            <label
+                                class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer"
+                                    checked>
+                                <div
+                                    class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+        <script id="post-interactions">
+document.addEventListener('DOMContentLoaded', function() {
+const likeButtons = document.querySelectorAll('button:has(.ri-heart-line)');
+likeButtons.forEach(button => {
+button.addEventListener('click', function() {
+const icon = this.querySelector('i');
+const isLiked = icon.classList.contains('ri-heart-fill');
+if (isLiked) {
+icon.classList.remove('ri-heart-fill');
+icon.classList.add('ri-heart-line');
+this.classList.remove('text-red-500');
+this.classList.add('text-gray-600');
+} else {
+icon.classList.remove('ri-heart-line');
+icon.classList.add('ri-heart-fill');
+this.classList.remove('text-gray-600');
+this.classList.add('text-red-500');
+}
+});
+});
+});
+</script>
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+        <script id="settings-modal">
+document.addEventListener('DOMContentLoaded', function() {
+const settingsModal = document.getElementById('settingsModal');
+const closeSettings = document.getElementById('closeSettings');
+const darkModeToggle = document.getElementById('darkModeToggle');
+document.querySelector('button:has(.ri-user-line)').addEventListener('click', function() {
+settingsModal.classList.remove('hidden');
+});
+closeSettings.addEventListener('click', function() {
+settingsModal.classList.add('hidden');
+});
+settingsModal.addEventListener('click', function(e) {
+if (e.target === settingsModal) {
+settingsModal.classList.add('hidden');
+}
+});
+darkModeToggle.addEventListener('change', function() {
+document.body.classList.toggle('dark-mode', this.checked);
+});
+});
+</script>
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+    </body>
+</html>

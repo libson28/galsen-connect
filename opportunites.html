@@ -1,0 +1,723 @@
+﻿
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitizenHub - OpportunitÃ©s</title>
+        <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+        <script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#10B981',
+secondary: '#F59E0B'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+            rel="stylesheet">
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+            rel="stylesheet">
+        <style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+.story-ring {
+background: linear-gradient(45deg, #10B981, #F59E0B, #EF4444);
+padding: 3px;
+border-radius: 50%;
+}
+.story-inner {
+background: white;
+border-radius: 50%;
+padding: 2px;
+}
+.dark-mode {
+background-color: #1f2937;
+color: #f9fafb;
+}
+.dark-mode .bg-white {
+background-color: #374151 !important;
+}
+.dark-mode .text-gray-900 {
+color: #f9fafb !important;
+}
+.dark-mode .text-gray-600 {
+color: #d1d5db !important;
+}
+.dark-mode .border-gray-200 {
+border-color: #4b5563 !important;
+}
+
+/* Responsive page layout - header intentionally untouched */
+html,
+body {
+max-width: 100%;
+overflow-x: hidden;
+}
+main {
+width: 100%;
+min-width: 0;
+}
+main img,
+main video {
+max-width: 100%;
+}
+main p,
+main h1,
+main h2,
+main h3,
+main h4,
+main span {
+overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+.flex.pb-20 {
+display: block;
+padding-bottom: 5.75rem;
+}
+main {
+max-width: 100% !important;
+padding: 0.75rem !important;
+}
+main h1 {
+font-size: 1.5rem;
+line-height: 2rem;
+}
+main .grid {
+grid-template-columns: minmax(0, 1fr) !important;
+}
+main .rounded-xl {
+border-radius: 12px;
+}
+main .p-6 {
+padding: 1rem !important;
+}
+main .p-4 {
+padding: 0.875rem !important;
+}
+main .gap-6 {
+gap: 1rem !important;
+}
+main .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+margin-left: 0.75rem !important;
+}
+main .space-x-3 > :not([hidden]) ~ :not([hidden]) {
+margin-left: 0.625rem !important;
+}
+main .flex.space-x-4:not(.overflow-x-auto),
+main .flex.space-x-3:not(.overflow-x-auto),
+main .flex.items-start.space-x-4 {
+flex-wrap: wrap;
+gap: 0.625rem 0.75rem;
+}
+main .flex.space-x-4:not(.overflow-x-auto) > *,
+main .flex.space-x-3:not(.overflow-x-auto) > *,
+main .flex.items-start.space-x-4 > * {
+margin-left: 0 !important;
+}
+main .flex.items-start.space-x-4 > .flex-1,
+main .flex.items-center.space-x-3 > .flex-1 {
+min-width: 0;
+}main .flex.items-center.justify-between,
+main .flex.items-start.justify-between {
+flex-wrap: wrap;
+gap: 0.75rem;
+}
+main .flex.items-center.space-x-4.text-sm,
+main .flex.items-center.space-x-4.mb-4 {
+flex-wrap: wrap;
+gap: 0.5rem 0.75rem;
+}
+main .flex.items-center.space-x-4.text-sm > *,
+main .flex.items-center.space-x-4.mb-4 > * {
+margin-left: 0 !important;
+}
+main button,
+main a {
+max-width: 100%;
+}
+main .whitespace-nowrap {
+white-space: normal !important;
+}
+main article > img.w-full,
+main .h-80 {
+height: 14rem !important;
+}
+main .w-20.h-20 {
+width: 4rem !important;
+height: 4rem !important;
+}
+main .w-16.h-16 {
+width: 3.5rem !important;
+height: 3.5rem !important;
+}
+nav .flex {
+justify-content: space-between;
+gap: 0.125rem;
+padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+nav a {
+flex: 1 1 0;
+min-width: 0;
+padding-left: 0.25rem !important;
+padding-right: 0.25rem !important;
+}
+nav a span {
+max-width: 100%;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+font-size: 0.68rem;
+}
+nav a i {
+font-size: 1.25rem;
+}
+#settingsModal .max-w-md {
+max-width: calc(100vw - 2rem);
+}
+}
+
+@media (max-width: 380px) {
+main {
+padding: 0.5rem !important;
+}
+nav a span {
+font-size: 0.62rem;
+}
+nav a {
+padding-top: 0.375rem !important;
+padding-bottom: 0.375rem !important;
+}
+}
+</style>
+    </head>
+    <body class="bg-gray-50 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+            <div class="flex items-center justify-between px-4 py-3">
+                <div class="flex items-center space-x-4">
+                    <h1
+                        class="text-2xl font-['Pacifico'] text-primary">CitizenHub</h1>
+                </div>
+                <div class="flex-1 max-w-md mx-4">
+                    
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button
+                        class="relative w-8 h-8 flex items-center justify-center">
+                        <i
+                            class="ri-notification-line text-gray-600 text-xl"></i>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button
+                        class="relative w-8 h-8 flex items-center justify-center">
+                        <i
+                            class="ri-message-line text-gray-600 text-xl"></i>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center">
+                        <i class="ri-user-line text-gray-600 text-xl"></i>
+                    </button>
+                    
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <div class="flex pb-20">
+            <!-- Main Feed - Accueil -->
+            <main id="opportunites-content"
+                class="flex-1 max-w-4xl mx-auto p-4">
+                <div class="mb-6">
+                    <h1
+                        class="text-2xl font-bold text-gray-900 mb-2">Opportunités</h1>
+                    <p class="text-gray-600">Découvrez les dernières offres
+                        d'emploi, formations et bourses disponibles</p>
+                </div>
+                <!-- Filters -->
+                <div
+                    class="bg-white rounded-xl p-4 mb-6 border border-gray-200">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-1">
+                            <input type="text"
+                                placeholder="Rechercher une opportunité..."
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                        </div>
+                        <select
+                            class="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm pr-8">
+                            <option>Tous les types</option>
+                            <option>Emplois</option>
+                            <option>Formations</option>
+                            <option>Bourses</option>
+                            <option>Stages</option>
+                        </select>
+                        <select
+                            class="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm pr-8">
+                            <option>Toutes les villes</option>
+                            <option>Dakar</option>
+                            <option>Thiès</option>
+                            <option>Saint-Louis</option>
+                            <option>Kaolack</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Opportunities Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Job Opportunity -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                    <i
+                                        class="ri-briefcase-fill text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span
+                                        class="inline-block bg-primary/10 text-primary text-xs px-2 py-1 rounded-full font-medium">Emploi</span>
+                                    <h3
+                                        class="font-semibold text-gray-900 mt-1">Développeur
+                                        Full Stack</h3>
+                                </div>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-2">Sonatel -
+                                Dakar</p>
+                            <p class="text-gray-700 text-sm mb-3">Rejoignez
+                                notre équipe de développement pour créer des
+                                solutions innovantes. Experience en React,
+                                Node.js et MongoDB requise.</p>
+                            <div
+                                class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="ri-time-line w-4 h-4 mr-1"></i>
+                                    Temps plein
+                                </span>
+                                <span class="flex items-center">
+                                    <i
+                                        class="ri-money-dollar-circle-line w-4 h-4 mr-1"></i>
+                                    450k - 650k FCFA
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="text-xs text-secondary font-medium">Expire
+                                dans 5 jours</span>
+                            <button
+                                class="bg-primary text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-primary/90">
+                                Postuler
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Training Opportunity -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                                    <i
+                                        class="ri-graduation-cap-fill text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span
+                                        class="inline-block bg-secondary/10 text-secondary text-xs px-2 py-1 rounded-full font-medium">Formation</span>
+                                    <h3
+                                        class="font-semibold text-gray-900 mt-1">Digital
+                                        Marketing Avancé</h3>
+                                </div>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-2">CESTI - En
+                                ligne</p>
+                            <p class="text-gray-700 text-sm mb-3">Formation
+                                complète de 3 mois sur le marketing digital,
+                                SEO, réseaux sociaux et analytics. Certificat
+                                reconnu.</p>
+                            <div
+                                class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i
+                                        class="ri-calendar-line w-4 h-4 mr-1"></i>
+                                    3 mois
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="ri-medal-line w-4 h-4 mr-1"></i>
+                                    Certifiante
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="text-xs text-primary font-medium">Gratuit</span>
+                            <button
+                                class="bg-secondary text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-secondary/90">
+                                S'inscrire
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Scholarship -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center">
+                                    <i
+                                        class="ri-funds-fill text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span
+                                        class="inline-block bg-red-50 text-red-600 text-xs px-2 py-1 rounded-full font-medium">Bourse</span>
+                                    <h3
+                                        class="font-semibold text-gray-900 mt-1">Bourse
+                                        d'Excellence Canada</h3>
+                                </div>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-2">Gouvernement
+                                du Canada - International</p>
+                            <p class="text-gray-700 text-sm mb-3">Bourse
+                                complète pour études supérieures au Canada.
+                                Couvre frais de scolarité, hébergement et
+                                allocation mensuelle.</p>
+                            <div
+                                class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i
+                                        class="ri-book-open-line w-4 h-4 mr-1"></i>
+                                    Master/Doctorat
+                                </span>
+                                <span class="flex items-center">
+                                    <i
+                                        class="ri-money-dollar-circle-line w-4 h-4 mr-1"></i>
+                                    15M FCFA/an
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="text-xs text-red-500 font-medium">Deadline:
+                                15 Mars</span>
+                            <button
+                                class="bg-red-500 text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-red-500/90">
+                                Candidater
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Internship -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                    <i
+                                        class="ri-user-star-fill text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <span
+                                        class="inline-block bg-blue-50 text-blue-600 text-xs px-2 py-1 rounded-full font-medium">Stage</span>
+                                    <h3
+                                        class="font-semibold text-gray-900 mt-1">Stage
+                                        Marketing Digital</h3>
+                                </div>
+                            </div>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                                <i class="ri-bookmark-line"></i>
+                            </button>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-2">Orange Sénégal
+                                - Dakar</p>
+                            <p class="text-gray-700 text-sm mb-3">Stage de 6
+                                mois au sein de l'équipe marketing.
+                                Accompagnement sur les campagnes digitales et
+                                événementielles.</p>
+                            <div
+                                class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="ri-time-line w-4 h-4 mr-1"></i>
+                                    6 mois
+                                </span>
+                                <span class="flex items-center">
+                                    <i
+                                        class="ri-money-dollar-circle-line w-4 h-4 mr-1"></i>
+                                    150k FCFA/mois
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="text-xs text-primary font-medium">Rémunéré</span>
+                            <button
+                                class="bg-blue-500 text-white px-4 py-2 rounded-button !rounded-button text-sm whitespace-nowrap hover:bg-blue-500/90">
+                                Postuler
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Bottom Tab Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
+            <div class="flex items-center justify-around py-3">
+                <a href="index.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-home-line"></i>
+                    </div>
+                    <span class="text-xs">Accueil</span>
+                </a>
+                <a href="opportunites.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-primary">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-briefcase-fill"></i>
+                    </div>
+                    <span class="text-xs font-medium">OpportunitÃ©s</span>
+                </a>
+                <a href="communautes.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <span class="text-xs">CommunautÃ©s</span>
+                </a>
+                <a href="projets.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-lightbulb-line"></i>
+                    </div>
+                    <span class="text-xs">Projets</span>
+                </a>
+                <a href="boutique.html"
+                    class="flex flex-col items-center space-y-1 px-3 py-2 text-gray-600 hover:text-primary transition-colors">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-store-line"></i>
+                    </div>
+                    <span class="text-xs">Boutique</span>
+                </a>
+            </div>
+        </nav>
+        <!-- Settings Modal -->
+        <div id="settingsModal"
+            class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-xl max-w-md w-full p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2
+                            class="text-xl font-semibold text-gray-900">Paramètres</h2>
+                        <button id="closeSettings"
+                            class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium text-gray-900">Mode
+                                    sombre</h3>
+                                <p class="text-sm text-gray-500">Activer le
+                                    thème sombre</p>
+                            </div>
+                            <label
+                                class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="darkModeToggle"
+                                    class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3
+                                    class="font-medium text-gray-900">Notifications</h3>
+                                <p class="text-sm text-gray-500">Recevoir les
+                                    notifications push</p>
+                            </div>
+                            <label
+                                class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer"
+                                    checked>
+                                <div
+                                    class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+        <script id="post-interactions">
+document.addEventListener('DOMContentLoaded', function() {
+const likeButtons = document.querySelectorAll('button:has(.ri-heart-line)');
+likeButtons.forEach(button => {
+button.addEventListener('click', function() {
+const icon = this.querySelector('i');
+const isLiked = icon.classList.contains('ri-heart-fill');
+if (isLiked) {
+icon.classList.remove('ri-heart-fill');
+icon.classList.add('ri-heart-line');
+this.classList.remove('text-red-500');
+this.classList.add('text-gray-600');
+} else {
+icon.classList.remove('ri-heart-line');
+icon.classList.add('ri-heart-fill');
+this.classList.remove('text-gray-600');
+this.classList.add('text-red-500');
+}
+});
+});
+});
+</script>
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+        <script id="settings-modal">
+document.addEventListener('DOMContentLoaded', function() {
+const settingsModal = document.getElementById('settingsModal');
+const closeSettings = document.getElementById('closeSettings');
+const darkModeToggle = document.getElementById('darkModeToggle');
+document.querySelector('button:has(.ri-user-line)').addEventListener('click', function() {
+settingsModal.classList.remove('hidden');
+});
+closeSettings.addEventListener('click', function() {
+settingsModal.classList.add('hidden');
+});
+settingsModal.addEventListener('click', function(e) {
+if (e.target === settingsModal) {
+settingsModal.classList.add('hidden');
+}
+});
+darkModeToggle.addEventListener('change', function() {
+document.body.classList.toggle('dark-mode', this.checked);
+});
+});
+</script>
+
+        <script id="profile-tabs">
+document.addEventListener('DOMContentLoaded', function() {
+const profileTabs = document.querySelectorAll('.profile-tab');
+const profileTabContents = document.querySelectorAll('.profile-tab-content');
+
+profileTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const targetTab = this.dataset.tab;
+
+profileTabs.forEach(t => {
+t.classList.remove('active', 'text-primary', 'border-primary');
+t.classList.add('text-gray-600');
+});
+
+profileTabContents.forEach(content => {
+content.classList.add('hidden');
+});
+
+this.classList.add('active', 'text-primary', 'border-primary');
+this.classList.remove('text-gray-600');
+
+const targetContent = document.getElementById(`profile-${targetTab}`);
+if (targetContent) {
+targetContent.classList.remove('hidden');
+}
+});
+});
+});
+</script>
+    </body>
+</html>
